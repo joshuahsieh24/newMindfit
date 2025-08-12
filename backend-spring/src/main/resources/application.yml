@@ -1,0 +1,80 @@
+server:
+  port: 8000
+  address: 0.0.0.0
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: mindfit-backend
+  
+  # Database Configuration (for local development)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mindfit
+    username: mac
+    password: 
+    driver-class-name: org.postgresql.Driver
+  
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  
+  # Redis Configuration
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    timeout: 2000ms
+  
+  # Security Configuration
+  security:
+    user:
+      name: admin
+      password: admin
+
+# Supabase Configuration
+supabase:
+  url: ${SUPABASE_URL:your_supabase_url_here}
+  service-role-key: ${SUPABASE_SERVICE_ROLE:your_supabase_service_role_key_here}
+
+# OpenAI Configuration
+openai:
+  api-key: ${OPENAI_API_KEY:your_openai_api_key_here}
+  model: text-embedding-ada-002
+
+# AWS S3 Configuration
+s3:
+  bucket: mindfit-progress-photos
+  region: us-west-1
+  accessKeyId: ${AWS_ACCESS_KEY_ID:placeholder-key}
+  secretAccessKey: ${AWS_SECRET_ACCESS_KEY:placeholder-secret}
+
+# Logging Configuration
+logging:
+  level:
+    com.mindfit: DEBUG
+    org.springframework.security: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# CORS Configuration
+cors:
+  allowed-origins: "*"
+  allowed-methods: "*"
+  allowed-headers: "*" 
